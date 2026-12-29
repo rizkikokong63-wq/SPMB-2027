@@ -3,686 +3,473 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b36">
-  <meta name="description" content="Formulir pendataan calon peserta didik baru SPMB 2026.">
-  <title>SPMB 2026 — Pendaftaran Peserta Didik</title>
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="description" content="Formulir pemetaan rencana SPMB Tahun 2026 SMP PGRI Citeureup.">
+  <title>Pemetaan SPMB Tahun 2026 — SMP PGRI Citeureup</title>
   <style>
     :root {
       color-scheme: light;
-      --navy: #102b36;
-      --navy-light: #193c49;
-      --teal: #127d70;
-      --teal-dark: #0d665c;
-      --lime: #c7ed76;
-      --ink: #192e35;
-      --muted: #6b7d82;
-      --line: #e2e9e8;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --canvas: #f8fafc;
       --paper: #fff;
-      --canvas: #f4f7f6;
-      --soft: #eef7f4;
-      --error: #a33535;
-      --shadow: 0 24px 70px #102b3614;
+      --error: #dc2626;
+      --success: #15803d;
+      --shadow: 0 12px 35px #0f172a0d;
     }
 
     * { box-sizing: border-box; }
 
     body {
       min-width: 320px;
+      min-height: 100vh;
       margin: 0;
-      background: var(--canvas);
+      padding: 48px 20px;
+      background:
+        radial-gradient(ellipse at 50% -20%, #dbeafe 0, transparent 34rem),
+        var(--canvas);
       color: var(--ink);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    .topbar {
-      height: 76px;
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .topbar-inner {
-      display: flex;
-      width: min(1120px, calc(100% - 48px));
-      height: 100%;
-      align-items: center;
-      justify-content: space-between;
-      margin: 0 auto;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .brand-mark {
-      display: grid;
-      width: 42px;
-      height: 42px;
-      place-items: center;
-      border-radius: 13px;
-      background: var(--lime);
-      color: var(--navy);
-      font-size: .9rem;
-      font-weight: 850;
-      letter-spacing: -.06em;
-    }
-
-    .brand-copy { display: grid; line-height: 1.2; }
-    .brand-copy strong { font-size: .9rem; letter-spacing: .01em; }
-    .brand-copy span { margin-top: 4px; color: #b6c9cb; font-size: .72rem; }
-
-    .topbar-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: #d8e5e3;
-      font-size: .82rem;
-      font-weight: 550;
-    }
-
-    .topbar-label::before {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--lime);
-      box-shadow: 0 0 0 4px #c7ed7624;
-      content: "";
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 82% 18%, #226558 0, transparent 24rem),
-        linear-gradient(117deg, var(--navy), #153844 72%, #194b4b);
-      color: #fff;
-    }
-
-    .hero::before, .hero::after {
-      position: absolute;
-      border: 1px solid #ffffff12;
-      border-radius: 50%;
-      content: "";
-      pointer-events: none;
-    }
-
-    .hero::before {
-      top: -260px;
-      right: 8%;
-      width: 570px;
-      height: 570px;
-    }
-
-    .hero::after {
-      top: -175px;
-      right: 15%;
-      width: 400px;
-      height: 400px;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      width: min(1120px, calc(100% - 48px));
-      min-height: 310px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 36px;
-      margin: 0 auto;
-      padding: 53px 0 85px;
-    }
-
-    .hero-copy { max-width: 650px; }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--lime);
-      font-size: .75rem;
-      font-weight: 760;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      width: 21px;
-      height: 2px;
-      background: var(--lime);
-      content: "";
-    }
-
-    h1 {
-      margin: 17px 0 12px;
-      font-size: clamp(2.25rem, 5.2vw, 3.65rem);
-      font-weight: 760;
-      letter-spacing: -.055em;
-      line-height: 1.07;
-    }
-
-    h1 span { color: var(--lime); }
-
-    .hero-copy p {
-      max-width: 560px;
-      margin: 0;
-      color: #c6d6d7;
-      font-size: 1rem;
-    }
-
-    .hero-stamp {
-      display: grid;
-      width: 142px;
-      height: 142px;
-      flex: 0 0 auto;
-      place-content: center;
-      border: 1px solid #ffffff30;
-      border-radius: 50%;
-      background: #ffffff0b;
-      text-align: center;
-      transform: rotate(7deg);
-    }
-
-    .hero-stamp strong {
-      color: var(--lime);
-      font-size: 2.5rem;
-      letter-spacing: -.08em;
-      line-height: 1;
-    }
-
-    .hero-stamp span {
-      margin-top: 9px;
-      color: #d4e0e0;
-      font-size: .65rem;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
-    .content {
-      position: relative;
-      z-index: 2;
-      width: min(1120px, calc(100% - 48px));
-      margin: -44px auto 0;
-      padding-bottom: 52px;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 285px;
-      align-items: start;
-      gap: 22px;
-    }
-
     .card {
+      width: min(100%, 590px);
+      margin: 0 auto;
       overflow: hidden;
-      border: 1px solid var(--line);
+      border: 1px solid #e2e8f0;
       border-radius: 18px;
       background: var(--paper);
       box-shadow: var(--shadow);
     }
 
-    .form-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 24px 30px;
-      border-bottom: 1px solid var(--line);
+    .header {
+      padding: 27px 30px 22px;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: center;
     }
 
-    .form-heading h2 {
+    .school-mark {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      margin: 0 auto 12px;
+      place-items: center;
+      border: 1px solid #dbeafe;
+      border-radius: 13px;
+      background: #eff6ff;
+      color: var(--blue);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    h1 {
       margin: 0;
-      font-size: 1.18rem;
-      letter-spacing: -.025em;
+      color: #1e293b;
+      font-size: clamp(1.25rem, 4vw, 1.55rem);
+      font-weight: 750;
+      letter-spacing: -.035em;
+      line-height: 1.25;
     }
 
-    .form-heading p {
-      margin: 4px 0 0;
+    .school-name {
+      margin: 6px 0 0;
       color: var(--muted);
-      font-size: .83rem;
+      font-size: .9rem;
     }
 
-    .required-note {
-      flex: 0 0 auto;
-      color: var(--muted);
-      font-size: .76rem;
-    }
-
-    .required-note b { color: var(--teal); }
-    form { padding: 26px 30px 30px; }
+    form { padding: 24px 30px 28px; }
 
     .form-section + .form-section {
-      margin-top: 27px;
-      padding-top: 25px;
-      border-top: 1px solid var(--line);
+      margin-top: 23px;
+      padding-top: 20px;
+      border-top: 1px solid #f1f5f9;
     }
 
     .section-title {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      margin-bottom: 17px;
+      margin: 0 0 16px;
+      padding-left: 10px;
+      border-left: 4px solid var(--blue);
+      color: #64748b;
+      font-size: .77rem;
+      font-weight: 750;
+      letter-spacing: .075em;
+      line-height: 1.35;
+      text-transform: uppercase;
     }
 
-    .section-number {
-      display: grid;
-      width: 29px;
-      height: 29px;
-      flex: 0 0 auto;
-      place-items: center;
-      border-radius: 9px;
-      background: var(--soft);
-      color: var(--teal-dark);
-      font-size: .78rem;
-      font-weight: 780;
-    }
-
-    .section-title h3 {
-      margin: 0;
-      font-size: .93rem;
-      font-weight: 730;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 17px 15px;
-    }
-
+    .fields { display: grid; gap: 15px; }
+    .two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .field { min-width: 0; }
-    .wide { grid-column: 1 / -1; }
 
     label {
       display: block;
-      margin-bottom: 7px;
-      font-size: .82rem;
-      font-weight: 670;
+      margin-bottom: 6px;
+      color: #334155;
+      font-size: .84rem;
+      font-weight: 590;
     }
 
     .optional {
       margin-left: 4px;
-      color: #879598;
-      font-size: .73rem;
+      color: #94a3b8;
+      font-size: .72rem;
       font-weight: 450;
     }
 
     input, select {
+      display: block;
       width: 100%;
-      min-height: 45px;
-      padding: 10px 12px;
-      border: 1px solid #d7e1df;
-      border-radius: 9px;
+      min-height: 42px;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
       outline: none;
       background: #fff;
       color: var(--ink);
       font: inherit;
-      font-size: .88rem;
-      transition: border-color .15s, box-shadow .15s, background .15s;
+      font-size: .86rem;
+      transition: border-color .15s, box-shadow .15s;
     }
 
-    input::placeholder { color: #a1acad; }
-    input:hover, select:hover { border-color: #aebfbb; }
+    input::placeholder { color: #94a3b8; }
+    input:hover, select:hover { border-color: #94a3b8; }
     input:focus, select:focus {
-      border-color: #2a9b89;
-      box-shadow: 0 0 0 3px #2a9b891c;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px #3b82f61c;
     }
 
-    select:invalid { color: #a1acad; }
+    select:invalid { color: #94a3b8; }
     select option { color: var(--ink); }
+    .hidden-section { display: none; }
 
-    .note {
-      display: flex;
-      gap: 11px;
-      margin: 24px 0 18px;
-      padding: 13px 14px;
-      border: 1px solid #d9ebe4;
-      border-radius: 10px;
-      background: #f4faf7;
-      color: #48635a;
+    .dynamic-section {
+      margin-top: 19px;
+      padding-top: 19px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .section-caption {
+      margin: 0 0 14px;
+      color: #475569;
       font-size: .79rem;
+      font-weight: 680;
     }
 
-    .note-mark {
-      display: grid;
-      width: 20px;
-      height: 20px;
-      flex: 0 0 auto;
-      place-items: center;
-      border-radius: 50%;
-      background: #dcefe5;
-      color: var(--teal-dark);
+    .hint {
+      margin: 6px 0 0;
+      color: var(--muted);
       font-size: .75rem;
-      font-weight: 800;
     }
 
-    .actions {
+    .submit-button {
       display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    button {
-      display: inline-flex;
-      min-height: 47px;
+      width: 100%;
+      min-height: 46px;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 0 20px;
+      gap: 9px;
+      margin-top: 24px;
+      padding: 10px 16px;
       border: 0;
       border-radius: 9px;
-      background: var(--teal);
-      color: #fff;
+      background: var(--blue);
+      color: white;
       cursor: pointer;
       font: inherit;
-      font-size: .88rem;
-      font-weight: 700;
-      transition: background .15s, transform .15s, box-shadow .15s;
+      font-size: .9rem;
+      font-weight: 680;
+      transition: background .15s, box-shadow .15s, transform .15s;
     }
 
-    button:hover {
-      background: var(--teal-dark);
-      box-shadow: 0 5px 15px #127d7028;
+    .submit-button:hover {
+      background: var(--blue-dark);
+      box-shadow: 0 5px 14px #2563eb30;
       transform: translateY(-1px);
     }
 
-    button:focus-visible { outline: 3px solid #9edecb; outline-offset: 3px; }
-    button:disabled { cursor: wait; opacity: .65; transform: none; }
-
+    .submit-button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+    .submit-button:disabled { cursor: wait; opacity: .65; transform: none; }
     .arrow { font-size: 1.1rem; line-height: 1; }
 
-    #status {
-      margin: 0;
-      color: var(--muted);
-      font-size: .81rem;
+    #status-msg {
+      min-height: 1.4em;
+      margin: 12px 0 0;
+      text-align: center;
+      font-size: .82rem;
+      font-weight: 600;
     }
 
-    #status[data-state="error"] { color: var(--error); }
-    #status[data-state="success"] { color: var(--teal-dark); }
-
-    .side { display: grid; gap: 16px; }
-
-    .side-card {
-      padding: 21px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: #fff;
-      box-shadow: 0 14px 34px #102b360c;
-    }
-
-    .side-card h3 {
-      margin: 0 0 14px;
-      font-size: .93rem;
-      letter-spacing: -.015em;
-    }
-
-    .steps { display: grid; gap: 15px; }
-
-    .step {
-      display: grid;
-      grid-template-columns: 29px 1fr;
-      align-items: start;
-      gap: 10px;
-    }
-
-    .step-icon {
-      display: grid;
-      width: 27px;
-      height: 27px;
-      place-items: center;
-      border-radius: 50%;
-      background: #edf5f2;
-      color: var(--teal-dark);
-      font-size: .73rem;
-      font-weight: 780;
-    }
-
-    .step strong { display: block; font-size: .8rem; }
-    .step p { margin: 3px 0 0; color: var(--muted); font-size: .74rem; }
-
-    .help-card {
-      border-color: #183d47;
-      background: var(--navy);
-      color: white;
-    }
-
-    .help-card h3 { margin-bottom: 7px; }
-    .help-card p { margin: 0; color: #c3d4d5; font-size: .79rem; }
-    .help-accent { width: 31px; height: 3px; margin-bottom: 13px; border-radius: 3px; background: var(--lime); }
+    #status-msg[data-state="success"] { color: var(--success); }
+    #status-msg[data-state="error"] { color: var(--error); }
+    #status-msg:empty { display: none; }
 
     .footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 22px;
-      padding: 0 4px;
-      color: var(--muted);
-      font-size: .73rem;
+      padding: 0 24px 21px;
+      color: #94a3b8;
+      font-size: .72rem;
+      text-align: center;
     }
 
-    .footer span:last-child { text-align: right; }
-
-    @media (max-width: 850px) {
-      .layout { grid-template-columns: 1fr; }
-      .side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .hero-stamp { width: 118px; height: 118px; }
-    }
-
-    @media (max-width: 600px) {
-      .topbar { height: 66px; }
-      .topbar-inner, .hero-inner, .content { width: min(100% - 32px, 1120px); }
-      .brand-mark { width: 38px; height: 38px; }
-      .topbar-label { font-size: .73rem; }
-      .hero-inner { min-height: 285px; padding: 43px 0 76px; }
-      .hero-stamp { display: none; }
-      .hero-copy p { max-width: 440px; font-size: .91rem; }
-      .content { margin-top: -35px; padding-bottom: 30px; }
+    @media (max-width: 520px) {
+      body { padding: 20px 12px; }
       .card { border-radius: 14px; }
-      .form-heading { align-items: flex-start; padding: 20px; }
-      .required-note { padding-top: 3px; font-size: .69rem; }
-      form { padding: 22px 20px 24px; }
-      .grid { grid-template-columns: 1fr; gap: 15px; }
-      .wide { grid-column: auto; }
-      .side { grid-template-columns: 1fr; gap: 12px; }
-      .side-card { padding: 18px; }
-      .actions { align-items: stretch; flex-direction: column; }
-      button { width: 100%; }
-      .footer { align-items: flex-start; flex-direction: column; gap: 5px; }
-      .footer span:last-child { text-align: left; }
+      .header { padding: 23px 18px 19px; }
+      form { padding: 21px 18px 23px; }
+      .two-columns { grid-template-columns: 1fr; gap: 15px; }
+      .footer { padding: 0 18px 18px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#" aria-label="SPMB 2026">
-        <span class="brand-mark" aria-hidden="true">SP</span>
-        <span class="brand-copy">
-          <strong>PENERIMAAN PESERTA DIDIK</strong>
-          <span>Formulir pendataan SPMB</span>
-        </span>
-      </a>
-      <span class="topbar-label">Tahun ajaran 2026/2027</span>
-    </div>
-  </header>
+  <main class="card">
+    <header class="header">
+      <div class="school-mark" aria-hidden="true">SP</div>
+      <h1>Pemetaan SPMB Tahun 2026</h1>
+      <p class="school-name">SMP PGRI Citeureup</p>
+    </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <span class="eyebrow">Pendaftaran peserta didik baru</span>
-        <h1>Mulai langkahmu<br><span>bersama SPMB.</span></h1>
-        <p>Lengkapi data diri dan rencana sekolahmu. Pastikan setiap informasi yang dikirim sudah benar.</p>
-      </div>
-      <div class="hero-stamp" aria-hidden="true">
-        <strong>26</strong>
-        <span>Generasi<br>unggul</span>
-      </div>
-    </div>
-  </section>
-
-  <main class="content">
-    <div class="layout">
-      <section class="card" aria-labelledby="form-title">
-        <div class="form-heading">
-          <div>
-            <h2 id="form-title">Formulir pendataan</h2>
-            <p>Isi informasi calon peserta didik di bawah ini.</p>
+    <form id="spmb-form">
+      <section class="form-section" aria-labelledby="identity-heading">
+        <h2 class="section-title" id="identity-heading">1. Identitas Siswa</h2>
+        <div class="fields">
+          <div class="field">
+            <label for="nama">Nama Lengkap *</label>
+            <input id="nama" name="Nama Lengkap" type="text" autocomplete="name" placeholder="Sesuai Akta/Ijazah" required>
           </div>
-          <span class="required-note"><b>*</b> Wajib diisi</span>
+          <div class="fields two-columns">
+            <div class="field">
+              <label for="nisn">NISN *</label>
+              <input id="nisn" name="NISN" type="text" inputmode="numeric" autocomplete="off" maxlength="10" pattern="[0-9]{10}" title="NISN harus terdiri dari 10 digit angka" placeholder="10 digit angka" required>
+            </div>
+            <div class="field">
+              <label for="kelas">Kelas *</label>
+              <select id="kelas" name="Kelas" required>
+                <option value="" selected disabled>Pilih kelas</option>
+                <option value="9A">9A</option>
+                <option value="9B">9B</option>
+                <option value="9C">9C</option>
+                <option value="9D">9D</option>
+                <option value="9E">9E</option>
+                <option value="9F">9F</option>
+                <option value="9G">9G</option>
+                <option value="9H">9H</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="wa">No. WhatsApp Aktif *</label>
+            <input id="wa" name="No WA" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 081234567890" required>
+          </div>
         </div>
-
-        <form id="registration-form">
-          <section class="form-section" aria-labelledby="identity-title">
-            <div class="section-title">
-              <span class="section-number">01</span>
-              <h3 id="identity-title">Informasi calon peserta</h3>
-            </div>
-            <div class="grid">
-              <div class="field wide">
-                <label for="full-name">Nama Lengkap *</label>
-                <input id="full-name" name="Nama Lengkap" autocomplete="name" placeholder="Sesuai dokumen resmi" required>
-              </div>
-              <div class="field">
-                <label for="nisn">NISN *</label>
-                <input id="nisn" name="NISN" inputmode="numeric" autocomplete="off" placeholder="Masukkan NISN" required>
-              </div>
-              <div class="field">
-                <label for="class">Kelas *</label>
-                <input id="class" name="Kelas" placeholder="Contoh: IX" required>
-              </div>
-              <div class="field wide">
-                <label for="phone">No. WhatsApp *</label>
-                <input id="phone" name="No WA" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 08xxxxxxxxxx" required>
-              </div>
-            </div>
-          </section>
-
-          <section class="form-section" aria-labelledby="plan-title">
-            <div class="section-title">
-              <span class="section-number">02</span>
-              <h3 id="plan-title">Rencana dan pilihan sekolah</h3>
-            </div>
-            <div class="grid">
-              <div class="field">
-                <label for="plan">Rencana *</label>
-                <input id="plan" name="Rencana" placeholder="Rencana setelah lulus" required>
-              </div>
-              <div class="field">
-                <label for="path">Jalur *</label>
-                <input id="path" name="Jalur" placeholder="Jalur pendaftaran" required>
-              </div>
-              <div class="field">
-                <label for="choice-one">Pilihan 1 *</label>
-                <input id="choice-one" name="Pilihan 1" placeholder="Sekolah pilihan utama" required>
-              </div>
-              <div class="field">
-                <label for="choice-two">Pilihan 2 <span class="optional">Opsional</span></label>
-                <input id="choice-two" name="Pilihan 2" placeholder="Sekolah pilihan kedua">
-              </div>
-              <div class="field">
-                <label for="backup">Swasta Cadangan <span class="optional">Opsional</span></label>
-                <input id="backup" name="Swasta Cadangan" placeholder="Sekolah cadangan">
-              </div>
-              <div class="field">
-                <label for="documents">Berkas Siap *</label>
-                <select id="documents" name="Berkas Siap" required>
-                  <option value="" selected disabled>Pilih status berkas</option>
-                  <option value="Ya">Ya, sudah siap</option>
-                  <option value="Belum">Belum</option>
-                </select>
-              </div>
-            </div>
-          </section>
-
-          <div class="note">
-            <span class="note-mark" aria-hidden="true">i</span>
-            <span>Pastikan nomor WhatsApp aktif. Data yang dikirim akan direkap untuk keperluan pendataan SPMB.</span>
-          </div>
-          <div class="actions">
-            <button id="submit-button" type="submit">
-              Kirim data <span class="arrow" aria-hidden="true">→</span>
-            </button>
-            <p id="status" role="status" aria-live="polite"></p>
-          </div>
-        </form>
       </section>
 
-      <aside class="side" aria-label="Panduan pendaftaran">
-        <section class="side-card">
-          <h3>Langkah pendaftaran</h3>
-          <div class="steps">
-            <div class="step">
-              <span class="step-icon">1</span>
-              <div><strong>Isi data diri</strong><p>Masukkan identitas dengan lengkap.</p></div>
+      <section class="form-section" aria-labelledby="plan-heading">
+        <h2 class="section-title" id="plan-heading">2. Rencana Kelulusan</h2>
+        <div class="field">
+          <label for="rencana">Pilihan Jenjang Lanjutan *</label>
+          <select id="rencana" name="Rencana" required>
+            <option value="" selected disabled>-- Pilih rencana --</option>
+            <option value="SMA Negeri">SMA Negeri (SPMB Tahun 2026)</option>
+            <option value="SMK Negeri">SMK Negeri (SPMB Tahun 2026)</option>
+            <option value="SMA Swasta">SMA Swasta</option>
+            <option value="SMK Swasta">SMK Swasta</option>
+            <option value="MA / Pondok Pesantren">MA / Pondok Pesantren</option>
+            <option value="Belum Memutuskan">Belum Memutuskan / Masih Bingung</option>
+          </select>
+        </div>
+      </section>
+
+      <section id="negeri-section" class="dynamic-section hidden-section" aria-label="Pilihan sekolah negeri">
+        <div class="fields">
+          <div class="field">
+            <label for="jalur">Jalur Pendaftaran</label>
+            <select id="jalur" name="Jalur">
+              <option value="-">Tidak Berlaku / Belum Tahu</option>
+              <option value="Zonasi">Zonasi</option>
+              <option value="Afirmasi">Afirmasi (KIP/PKH/KETM)</option>
+              <option value="Prestasi Rapor">Prestasi Rapor</option>
+              <option value="Prestasi Kejuaraan">Prestasi Kejuaraan</option>
+              <option value="Perpindahan Tugas Orang Tua">Mutasi / Pindah Tugas</option>
+            </select>
+          </div>
+
+          <div id="sma-fields" class="fields hidden-section">
+            <p class="section-caption">Pilihan SMA Negeri</p>
+            <div class="field">
+              <label for="sma-pilihan-1">SMA Negeri Pilihan 1</label>
+              <input id="sma-pilihan-1" type="text" placeholder="Contoh: SMAN 1 Citeureup">
             </div>
-            <div class="step">
-              <span class="step-icon">2</span>
-              <div><strong>Tentukan pilihan</strong><p>Isi rencana, jalur, dan sekolah tujuan.</p></div>
-            </div>
-            <div class="step">
-              <span class="step-icon">3</span>
-              <div><strong>Kirim formulir</strong><p>Periksa kembali sebelum mengirim.</p></div>
+            <div class="field">
+              <label for="sma-pilihan-2">SMA Negeri Pilihan 2</label>
+              <input id="sma-pilihan-2" type="text" placeholder="Contoh: SMAN 2 Citeureup">
             </div>
           </div>
-        </section>
 
-        <section class="side-card help-card">
-          <div class="help-accent"></div>
-          <h3>Periksa kembali data</h3>
-          <p>Pastikan ejaan nama, NISN, dan nomor WhatsApp sudah sesuai sebelum formulir dikirim.</p>
-        </section>
-      </aside>
-    </div>
+          <div id="smk-fields" class="fields hidden-section">
+            <p class="section-caption">Pilihan SMK Negeri dan jurusan</p>
+            <div class="field">
+              <label for="smk-pilihan">Sekolah SMK Negeri</label>
+              <input id="smk-pilihan" type="text" placeholder="Contoh: SMKN 1 Citeureup">
+            </div>
+            <div class="fields two-columns">
+              <div class="field">
+                <label for="smk-jurusan-1">Pilihan Jurusan 1</label>
+                <input id="smk-jurusan-1" type="text" placeholder="Pilihan jurusan pertama">
+              </div>
+              <div class="field">
+                <label for="smk-jurusan-2">Pilihan Jurusan 2</label>
+                <input id="smk-jurusan-2" type="text" placeholder="Pilihan jurusan kedua">
+              </div>
+            </div>
+          </div>
 
-    <footer class="footer">
-      <span>© 2026 SPMB · Formulir pendataan calon peserta didik</span>
-      <span>Informasi hanya digunakan untuk keperluan pendataan.</span>
-    </footer>
+          <div class="field">
+            <label for="swasta-cadangan">Pilihan Cadangan (Sekolah Swasta) <span class="optional">Opsional</span></label>
+            <input id="swasta-cadangan" type="text" placeholder="Nama sekolah swasta cadangan">
+          </div>
+          <div class="field">
+            <label for="berkas">Kesiapan Berkas Awal</label>
+            <select id="berkas">
+              <option value="Lengkap & Sesuai">Lengkap &amp; Sesuai (KK, Akta, Rapor)</option>
+              <option value="Belum Lengkap">Belum Lengkap (Ada perbaikan)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section id="swasta-fields" class="dynamic-section hidden-section" aria-label="Pilihan sekolah swasta atau pesantren">
+        <div class="field">
+          <label id="tujuan-label" for="tujuan-swasta">Nama Tujuan Sekolah</label>
+          <input id="tujuan-swasta" type="text" placeholder="Sebutkan nama SMA/SMK/MA/Ponpes tujuan">
+        </div>
+      </section>
+
+      <button class="submit-button" id="submit-button" type="submit">
+        <span id="button-label">Simpan &amp; Kirim Kuesioner</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </button>
+      <p id="status-msg" role="status" aria-live="polite"></p>
+    </form>
+
+    <footer class="footer">Mohon periksa kembali data sebelum dikirim.</footer>
   </main>
 
   <script>
-    const ENDPOINT = "https://script.google.com/macros/s/AKfycbxurkMJ1kfT3P_xHnwC4T3sGsIp00wHa_HPKYDOEC8hzUYPoY71Ddd_vMAZMzhsMN-l/exec";
-    const form = document.querySelector("#registration-form");
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxurkMJ1kfT3P_xHnwC4T3sGsIp00wHa_HPKYDOEC8hzUYPoY71Ddd_vMAZMzhsMN-l/exec";
+    const form = document.querySelector("#spmb-form");
+    const plan = document.querySelector("#rencana");
     const button = document.querySelector("#submit-button");
-    const status = document.querySelector("#status");
+    const buttonLabel = document.querySelector("#button-label");
+    const status = document.querySelector("#status-msg");
+    const negeriSection = document.querySelector("#negeri-section");
+    const smaFields = document.querySelector("#sma-fields");
+    const smkFields = document.querySelector("#smk-fields");
+    const swastaFields = document.querySelector("#swasta-fields");
+    const destinationLabel = document.querySelector("#tujuan-label");
+
+    function toggleFields() {
+      const selection = plan.value;
+      const isSma = selection === "SMA Negeri";
+      const isSmk = selection === "SMK Negeri";
+      const isStateSchool = isSma || isSmk;
+      const isPrivateSchool = ["SMA Swasta", "SMK Swasta", "MA / Pondok Pesantren"].includes(selection);
+
+      negeriSection.classList.toggle("hidden-section", !isStateSchool);
+      smaFields.classList.toggle("hidden-section", !isSma);
+      smkFields.classList.toggle("hidden-section", !isSmk);
+      swastaFields.classList.toggle("hidden-section", !isPrivateSchool);
+
+      if (isPrivateSchool) {
+        destinationLabel.textContent = `Tujuan Sekolah (${selection})`;
+      } else {
+        destinationLabel.textContent = "Nama Tujuan Sekolah";
+      }
+    }
+
+    plan.addEventListener("change", toggleFields);
 
     form.addEventListener("submit", async event => {
       event.preventDefault();
       if (!form.reportValidity()) return;
 
-      const payload = new URLSearchParams(new FormData(form));
-      payload.set("Waktu", new Date().toISOString());
-      payload.set("Status Data", "Lengkap");
-      payload.set("Detail Masalah", "");
+      const selection = plan.value;
+      const isSma = selection === "SMA Negeri";
+      const isSmk = selection === "SMK Negeri";
+      const isStateSchool = isSma || isSmk;
+      const isPrivateSchool = ["SMA Swasta", "SMK Swasta", "MA / Pondok Pesantren"].includes(selection);
+      const value = id => document.getElementById(id).value.trim();
+      let choiceOne = "-";
+      let choiceTwo = "-";
+      let backupSchool = "-";
+      let documents = "-";
+      let route = "-";
+
+      if (isSma) {
+        choiceOne = value("sma-pilihan-1") || "-";
+        choiceTwo = value("sma-pilihan-2") || "-";
+      } else if (isSmk) {
+        const school = value("smk-pilihan") || "-";
+        const majorOne = value("smk-jurusan-1") || "-";
+        const majorTwo = value("smk-jurusan-2") || "-";
+        choiceOne = `${school} (Jurusan: ${majorOne})`;
+        choiceTwo = `${school} (Jurusan: ${majorTwo})`;
+      } else if (isPrivateSchool) {
+        choiceOne = value("tujuan-swasta") || "-";
+      }
+
+      if (isStateSchool) {
+        route = document.querySelector("#jalur").value || "-";
+        backupSchool = value("swasta-cadangan") || "-";
+        documents = document.querySelector("#berkas").value;
+      }
+
+      const payload = new URLSearchParams({
+        "Waktu": new Date().toISOString(),
+        "Nama Lengkap": value("nama"),
+        "NISN": value("nisn"),
+        "Kelas": document.querySelector("#kelas").value,
+        "No WA": value("wa"),
+        "Rencana": selection,
+        "Jalur": route,
+        "Pilihan 1": choiceOne,
+        "Pilihan 2": choiceTwo,
+        "Swasta Cadangan": backupSchool,
+        "Berkas Siap": documents,
+        "Status Data": "Lengkap",
+        "Detail Masalah": "-"
+      });
 
       button.disabled = true;
+      buttonLabel.textContent = "Mengirim...";
       status.dataset.state = "";
-      status.textContent = "Mengirim data...";
+      status.textContent = "";
 
       try {
-        await fetch(ENDPOINT, {
+        await fetch(WEB_APP_URL, {
           method: "POST",
           mode: "no-cors",
           body: payload
         });
         status.dataset.state = "success";
-        status.textContent = "Permintaan terkirim. Silakan pastikan data sudah muncul di spreadsheet rekap.";
+        status.textContent = "Permintaan terkirim. Silakan pastikan data sudah tercatat di spreadsheet.";
         form.reset();
+        toggleFields();
       } catch (error) {
         status.dataset.state = "error";
-        status.textContent = "Pengiriman gagal. Periksa koneksi internet lalu coba lagi.";
+        status.textContent = "Terjadi kendala saat mengirim data. Periksa koneksi lalu coba lagi.";
       } finally {
         button.disabled = false;
+        buttonLabel.textContent = "Simpan & Kirim Kuesioner";
       }
     });
   </script>
