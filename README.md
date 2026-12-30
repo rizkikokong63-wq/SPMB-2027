@@ -5,13 +5,16 @@ Apps Script Web App sebagai konektor ke Google Spreadsheet.
 
 ## Integrasi spreadsheet
 
-Halaman mengirim JSON dengan `POST` ke URL `/exec` yang diberikan pemilik
-spreadsheet. Untuk menghindari preflight lintas-domain dari browser, request
-dikirim sebagai teks biasa; `doPost(e)` perlu membaca dan mem-parse
-`e.postData.contents` sebagai JSON, bukan hanya membaca `e.parameter`.
-Konektor Apps Script harus menambahkan field ke tab `Rekap_SPMB_2026` pada
-spreadsheet tujuan. Pastikan deployment Web App dapat diakses oleh calon
-pengisi formulir.
+Salin `apps-script/Code.gs` ke project Apps Script yang URL `/exec`-nya
+digunakan oleh halaman. Jalankan `authorizeSpreadsheetAccess()` sekali dari
+editor Apps Script untuk memberi izin akses spreadsheet, lalu deploy ulang
+sebagai Web App (**Execute as: Me**, akses sesuai kebutuhan form). Script
+membuat tab `Rekap_SPMB_2026` beserta header jika belum ada, dan akan
+melaporkan error jika header yang sudah ada tidak cocok.
+
+Halaman mengirim JSON dengan `POST`. Untuk menghindari preflight lintas-domain
+dari browser, body dikirim sebagai teks biasa; handler membaca JSON dari
+`e.postData.contents` dan juga menerima form-encoded data.
 
 Field yang dikirim: Waktu, Nama Lengkap, NISN, Kelas, No WA, Rencana, Jalur,
 Pilihan 1, Pilihan 2, Swasta Cadangan, Berkas Siap, Status Data, dan
