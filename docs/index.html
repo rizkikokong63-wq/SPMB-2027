@@ -205,7 +205,15 @@
       font-weight: 600;
     }
 
-    #status-msg[data-state="success"] { color: var(--success); }
+    #status-msg[data-state="success"] {
+      padding: 14px 16px;
+      border: 1px solid #dcfce7;
+      border-radius: 10px;
+      background: #f0fdf4;
+      color: var(--success);
+      line-height: 1.65;
+      white-space: pre-line;
+    }
     #status-msg[data-state="error"] { color: var(--error); }
     #status-msg:empty { display: none; }
 
@@ -479,7 +487,7 @@
           body: JSON.stringify(payload)
         });
         status.dataset.state = "success";
-        status.textContent = "Permintaan terkirim, tetapi hasil penulisan tidak dapat dibaca browser. Periksa spreadsheet sebelum mengirim ulang.";
+        status.textContent = "Terima kasih, formulirmu sudah dikirim!\n“Terus semangat belajar dan berani melangkah. Masa depan cerah dimulai dari usaha dan pilihan baik hari ini.”\n— Pak Iki";
       } catch (error) {
         status.dataset.state = "error";
         status.textContent = "Terjadi kendala saat mengirim data. Periksa koneksi lalu coba lagi.";
