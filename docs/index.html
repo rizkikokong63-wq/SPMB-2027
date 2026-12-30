@@ -433,12 +433,16 @@
         documents = document.querySelector("#berkas").value;
       }
 
-      const payload = new URLSearchParams({
+      const fullName = value("nama");
+      const nisn = value("nisn");
+      const studentClass = document.querySelector("#kelas").value;
+      const whatsapp = value("wa");
+      const payload = {
         "Waktu": new Date().toISOString(),
-        "Nama Lengkap": value("nama"),
-        "NISN": value("nisn"),
-        "Kelas": document.querySelector("#kelas").value,
-        "No WA": value("wa"),
+        "Nama Lengkap": fullName,
+        "NISN": nisn,
+        "Kelas": studentClass,
+        "No WA": whatsapp,
         "Rencana": selection,
         "Jalur": route,
         "Pilihan 1": choiceOne,
@@ -446,8 +450,21 @@
         "Swasta Cadangan": backupSchool,
         "Berkas Siap": documents,
         "Status Data": "Lengkap",
-        "Detail Masalah": "-"
-      });
+        "Detail Masalah": "-",
+        nama: fullName,
+        nisn: nisn,
+        kelas: studentClass,
+        wa: whatsapp,
+        rencana: selection,
+        jalur: route,
+        pilihan1: choiceOne,
+        pilihan2: choiceTwo,
+        swastaCadangan: backupSchool,
+        berkas: documents,
+        statusData: "Lengkap",
+        masalahData: "-",
+        detailMasalah: "-"
+      };
 
       button.disabled = true;
       buttonLabel.textContent = "Mengirim...";
@@ -458,12 +475,11 @@
         await fetch(WEB_APP_URL, {
           method: "POST",
           mode: "no-cors",
-          body: payload
+          // JSON text stays CORS-safelisted without an application/json preflight.
+          body: JSON.stringify(payload)
         });
         status.dataset.state = "success";
-        status.textContent = "Permintaan terkirim. Silakan pastikan data sudah tercatat di spreadsheet.";
-        form.reset();
-        toggleFields();
+        status.textContent = "Permintaan terkirim, tetapi hasil penulisan tidak dapat dibaca browser. Periksa spreadsheet sebelum mengirim ulang.";
       } catch (error) {
         status.dataset.state = "error";
         status.textContent = "Terjadi kendala saat mengirim data. Periksa koneksi lalu coba lagi.";
